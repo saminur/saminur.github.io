@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Value Suppression Is Not Evidence of Deletion — Saminur Islam</title>
+  <meta name="description" content="SaTML 2027 paper: auditing offline reinforcement learning unlearning against retraining on the retained data. A drop in value is not proof of deletion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+  <style>
+    :root{
+      --bg:#ffffff; --surface:#f8fafc; --surface2:#f1f5f9; --border:#e2e8f0;
+      --ink:#0f172a; --ink2:#334155; --muted:#64748b; --brand:#2563eb;
+      --brand-light:#eff6ff; --green:#059669; --green-light:#ecfdf5; --orange:#ea580c;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+    header{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);z-index:10}
+    nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .nav-name{font-weight:700;color:var(--ink)}
+    .back{font-size:.92rem;font-weight:500}
+    .hero{padding:48px 0 28px}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .badge{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+    .badge-accept{background:var(--green-light);color:var(--green)}
+    .badge-venue{background:var(--brand-light);color:var(--brand)}
+    .badge-area{background:var(--surface2);color:var(--ink2)}
+    h1{font-size:1.9rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:12px}
+    .authors{color:var(--ink2);font-size:1rem;margin-bottom:6px}
+    .authors strong{color:var(--ink)}
+    .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink2)}
+    .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn:hover{text-decoration:none;transform:translateY(-1px);transition:.15s}
+    .lede{font-size:1.12rem;color:var(--ink2);padding:6px 0 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+    section.body{padding:26px 0}
+    section.body h2{font-size:1.18rem;margin:26px 0 10px;letter-spacing:-.01em}
+    section.body p{color:var(--ink2);margin-bottom:12px}
+    .callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:10px;padding:16px 18px;margin:18px 0;color:var(--ink2)}
+    .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+    .stat{background:var(--green-light);border:1px solid #bbf7d0;border-radius:12px;padding:16px}
+    .stat .n{font-size:1.5rem;font-weight:700;color:var(--green);display:block}
+    .stat .l{font-size:.86rem;color:var(--ink2);margin-top:3px}
+    footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.86rem;margin-top:20px}
+    @media(max-width:560px){h1{font-size:1.5rem}.stat-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><nav>
+    <a class="nav-name" href="index.html">Saminur Islam</a>
+    <a class="back" href="index.html#projects">← Back to projects</a>
+  </nav></div></header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="badges">
+        <span class="badge badge-accept">Accepted</span>
+        <span class="badge badge-venue">SaTML 2027</span>
+        <span class="badge badge-area">Machine Unlearning</span>
+        <span class="badge badge-area">Offline RL</span>
+      </div>
+      <h1>Value Suppression Is Not Evidence of Deletion</h1>
+      <p class="authors"><strong>M. J. Islam</strong> and <strong>S. Islam</strong> &nbsp;·&nbsp; Auditing Offline RL Unlearning Against Retained-Data Retraining</p>
+      <div class="links">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.11626" target="_blank" rel="noreferrer">📄 Read on arXiv</a>
+        <a class="btn" href="index.html#publications">All publications</a>
+      </div>
+    </div>
+
+    <p class="lede">A model can be made to look like it forgot deleted data while still behaving almost exactly as it did before. If you want to know whether a model really unlearned something, you have to compare it to a model that was retrained without the data, not to a score the model reports about itself.</p>
+
+    <section class="body">
+      <h2>The problem</h2>
+      <p>Offline reinforcement learning trains an agent from a fixed log of past experience. Sometimes part of that log has to be deleted later, because a person asked to be removed or the data should never have been used. Retraining the agent from scratch without that data is the honest answer, but it is expensive, so recent unlearning methods instead adjust the agent that already exists.</p>
+      <p>Most of these methods lower the value the agent assigns to the trajectories being deleted, the forget set, and then treat that drop as evidence that deletion worked. We asked a simple question. Is a drop in value actually reliable evidence of deletion?</p>
+
+      <h2>What we did</h2>
+      <p>We defined successful deletion the only way that is defensible: as closeness to the agent you would have gotten by retraining on the data that remains. Then we compared value-suppression methods against that retrained reference in two settings, a fixed-feature linear value model where the retrained answer can be computed exactly, and standard deep offline reinforcement learning.</p>
+
+      <h2>What we found</h2>
+      <div class="stat-row">
+        <div class="stat"><span class="n">127 / 352</span><span class="l">deletion experiments where refitting without the data actually <em>increased</em> value on the forget set</span></div>
+        <div class="stat"><span class="n">8–19%</span><span class="l">of the gap to the retrained agent's actions that a deep unlearning method closed, while reducing value more than retraining did</span></div>
+      </div>
+      <div class="callout">Value suppression can point the wrong way. A method can push the forget-set value down, look like it deleted the data, and still produce an agent that acts very differently from one that never saw the data at all.</div>
+      <p>Because no single score captures this, we report an honest verdict instead of a number: Pass, Fail, or Unverifiable, judged against retraining and against how much two independently retrained models already differ from each other.</p>
+
+      <h2>Why it matters</h2>
+      <p>Any system that learns from logged decisions and must honor a deletion request, in finance, healthcare, recommendation, or control, needs a way to check that deletion rather than assume it. The contribution here is less a new method than a standard of evidence: measure forgetting against retraining, and say plainly when the data cannot support a verdict.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="yr"></span> Saminur Islam · <a href="index.html">saminur.github.io</a></div></footer>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

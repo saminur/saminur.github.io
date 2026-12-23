@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PALMU — Pseudo-Label-Aware Unlearning in Self-Training — Saminur Islam</title>
+  <meta name="description" content="ICLR 2027 paper: a deleted example keeps shaping a self-training model through the pseudo-labels it helped create. PALMU finds and corrects that hidden influence without retraining from scratch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+  <style>
+    :root{
+      --bg:#ffffff; --surface:#f8fafc; --surface2:#f1f5f9; --border:#e2e8f0;
+      --ink:#0f172a; --ink2:#334155; --muted:#64748b; --brand:#2563eb;
+      --brand-light:#eff6ff; --green:#059669; --green-light:#ecfdf5; --orange:#ea580c;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+    header{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);z-index:10}
+    nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .nav-name{font-weight:700;color:var(--ink)}
+    .back{font-size:.92rem;font-weight:500}
+    .hero{padding:48px 0 28px}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .badge{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+    .badge-accept{background:var(--green-light);color:var(--green)}
+    .badge-venue{background:var(--brand-light);color:var(--brand)}
+    .badge-area{background:var(--surface2);color:var(--ink2)}
+    h1{font-size:1.9rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:12px}
+    .authors{color:var(--ink2);font-size:1rem;margin-bottom:6px}
+    .authors strong{color:var(--ink)}
+    .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink2)}
+    .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn:hover{text-decoration:none;transform:translateY(-1px);transition:.15s}
+    .lede{font-size:1.12rem;color:var(--ink2);padding:6px 0 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+    section.body{padding:26px 0}
+    section.body h2{font-size:1.18rem;margin:26px 0 10px;letter-spacing:-.01em}
+    section.body p{color:var(--ink2);margin-bottom:12px}
+    .callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:10px;padding:16px 18px;margin:18px 0;color:var(--ink2)}
+    .steps{list-style:none;margin:14px 0}
+    .steps li{position:relative;padding:8px 0 8px 30px;color:var(--ink2);border-bottom:1px solid var(--border)}
+    .steps li:last-child{border-bottom:none}
+    .steps li::before{content:"→";position:absolute;left:4px;color:var(--brand);font-weight:700}
+    footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.86rem;margin-top:20px}
+    @media(max-width:560px){h1{font-size:1.5rem}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><nav>
+    <a class="nav-name" href="index.html">Saminur Islam</a>
+    <a class="back" href="index.html#projects">← Back to projects</a>
+  </nav></div></header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="badges">
+        <span class="badge badge-accept">Accepted</span>
+        <span class="badge badge-venue">ICLR 2027</span>
+        <span class="badge badge-area">Machine Unlearning</span>
+        <span class="badge badge-area">Self-Training</span>
+      </div>
+      <h1>Pseudo-Label-Aware Unlearning of Labeled Data in Self-Training</h1>
+      <p class="authors"><strong>S. Islam</strong>, M. J. Islam, Z. Gao, and C. Lynch &nbsp;·&nbsp; a method we call PALMU</p>
+      <div class="links">
+        <a class="btn btn-primary" href="index.html#publications">All publications</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=Jw0GAXoAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+      </div>
+    </div>
+
+    <p class="lede">Deleting a training example is not the same as removing its influence. In self-training, one labeled example can quietly shape a model long after it is gone, through the pseudo-labels it helped create. PALMU finds that hidden influence and corrects it, without retraining the model from scratch.</p>
+
+    <section class="body">
+      <h2>The problem</h2>
+      <p>Modern models increasingly learn from their own predictions. In self-training and semi-supervised learning, a model labels its own unlabeled data with pseudo-labels, then trains on them. This is also the shape of a lot of post-training, where a model learns from text it or another model produced.</p>
+      <p>Now suppose one labeled example has to be deleted, because a person asked to be removed or the data should not have been used. Taking it out of the labeled set is not enough. By the time you delete it, that example has already influenced the pseudo-labels assigned to other data, and the model keeps learning from those. Its influence survives the deletion, hidden one step removed. Standard unlearning, which only looks at the labeled example itself, misses this.</p>
+
+      <h2>The idea</h2>
+      <ul class="steps">
+        <li>Trace how a deleted labeled example shaped the pseudo-labels assigned to the rest of the data.</li>
+        <li>Use influence functions to estimate that second-order effect without retraining the whole model.</li>
+        <li>Correct the model so it approaches what retraining without the example would have produced, and do it even when the encoder is frozen, as with a large pretrained model.</li>
+      </ul>
+      <div class="callout">The point is that a convincing deletion has to account for the paths an example's influence travels, not just the example itself. In self-training, the most important of those paths runs through the pseudo-labels.</div>
+
+      <h2>Why it matters</h2>
+      <p>Data-deletion requirements are arriving for exactly the kinds of systems that learn from their own outputs. If removing a record only deletes the record and not its downstream influence, a system can honor a request on paper while still carrying the person's data in practice. PALMU is a step toward unlearning that holds up when you check it against retraining, rather than assuming the first deletion was enough.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="yr"></span> Saminur Islam · <a href="index.html">saminur.github.io</a></div></footer>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
